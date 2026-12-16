@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joan — Portfolio</title>
+  <meta name="description" content="Welcome to Joan's Portfolio — Full-stack web development, interactive dashboards, and UI/UX design case studies." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            canvas: '#F8F9FB',
+            ink: '#0F172A',
+            muted: '#64748B',
+            subtle: '#94A3B8',
+            line: '#E8EDF5',
+          },
+          boxShadow: {
+            card: '0 10px 30px -12px rgba(15, 23, 42, 0.05)',
+            cardHover: '0 20px 40px -14px rgba(15, 23, 42, 0.09)',
+            pill: '0 4px 14px -2px rgba(15, 23, 42, 0.06)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F8F9FB;
+      color: #0F172A;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .hero-ambient {
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 0%, rgba(219, 234, 254, 0.52) 0%, rgba(248, 249, 251, 0) 75%),
+        radial-gradient(circle at 85% 20%, rgba(238, 242, 255, 0.45) 0%, transparent 50%);
+    }
+
+    .micro-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #94A3B8;
+    }
+
+    .tag-pill {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: #F1F5F9;
+      color: #475569;
+      border: 1px solid #E2E8F0;
+    }
+
+    .project-card {
+      background: #FFFFFF;
+      border: 1px solid #E8EDF5;
+      border-radius: 22px;
+      box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.05);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 44px -16px rgba(15, 23, 42, 0.1);
+      border-color: #CBD5E1;
+    }
+
+    .view-section {
+      animation: fadeSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal-backdrop {
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8F9FB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-40 bg-[#F8F9FB]/85 backdrop-blur-md border-b border-slate-200/60">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-2.5 group">
+        <span class="w-7 h-7 rounded-full bg-blue-50 border border-blue-100 text-blue-600 font-bold text-xs flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors">
+          J
+        </span>
+        <span class="text-sm font-semibold text-slate-800 tracking-tight">Joan</span>
+      </a>
+
+      <span class="hidden sm:inline-block text-xs font-semibold text-slate-700 tracking-tight">
+        Portfolio
+      </span>
+
+      <nav aria-label="Primary Navigation" class="flex items-center bg-white border border-slate-200/80 rounded-full p-1 shadow-pill">
+        <button id="nav-home" onclick="navigateTo('home')" class="nav-btn px-3.5 py-1 rounded-full text-xs font-semibold transition-all bg-blue-100/80 text-blue-700">
+          Home
+        </button>
+        <button id="nav-works" onclick="navigateTo('works')" class="nav-btn px-3.5 py-1 rounded-full text-xs font-medium text-slate-600 hover:text-slate-900 transition-all">
+          Works
+        </button>
+        <button id="nav-contact" onclick="goToContact()" class="nav-btn px-3.5 py-1 rounded-full text-xs font-medium text-slate-600 hover:text-slate-900 transition-all">
+          Contact
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1">
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <div id="view-home" class="view-section">
+      <!-- Hero Section -->
+      <section class="hero-ambient relative min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center px-5 text-center">
+        <div class="max-w-3xl mx-auto my-auto pt-8 pb-16">
+          <p class="micro-label mb-4">WELCOME TO MY LITTLE CORNER</p>
+          <h1 class="text-4xl sm:text-5xl md:text-[54px] font-extrabold tracking-tight text-slate-900 leading-[1.12] mb-5">
+            Welcome to Joan's Portfolio
+          </h1>
+          <p class="text-sm sm:text-base text-slate-500 max-w-xl mx-auto leading-relaxed mb-8">
+            A collection of things I build, design, explore, and occasionally overthink.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <a href="#about-section" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-all shadow-sm">
+              <span>Explore</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a href="#contact-section" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-slate-700 border border-slate-200 text-xs font-semibold hover:border-slate-300 hover:bg-slate-50 transition-all shadow-pill">
+              <span>Let's connect</span>
+              <span aria-hidden="true">↘</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="#about-section" class="pb-8 micro-label hover:text-slate-600 transition-colors">
+          SCROLL TO EXPLORE
+        </a>
+      </section>
+
+      <!-- About Card Section -->
+      <section id="about-section" class="max-w-4xl mx-auto px-5 sm:px-8 pt-10 pb-20">
+        <div class="bg-white border border-slate-200/80 rounded-[26px] p-7 sm:p-11 shadow-card">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-7 border-b border-slate-100">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-blue-50 border border-blue-100 text-blue-600 font-bold text-xs flex items-center justify-center">
+                J
+              </div>
+              <div>
+                <div class="text-sm font-bold text-slate-900">Joan</div>
+                <div class="text-[10px] font-semibold tracking-wider uppercase text-slate-400">
+                  DEVELOPER · DESIGNER · CURIOUS HUMAN
+                </div>
+              </div>
+            </div>
+            <div class="text-[10px] font-semibold tracking-widest uppercase text-slate-400">
+              JAKARTA · 2026
+            </div>
+          </div>
+
+          <p class="micro-label mb-2">A LITTLE ABOUT ME</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-4">
+            Hi, I'm Joan.
+          </h2>
+          <p class="text-sm sm:text-[15px] text-slate-600 leading-[1.8] mb-7">
+            Computer Science graduate with a current focus on full-stack web development. Experienced in developing web-based applications and interactive dashboards using Laravel, PHP, JavaScript, and relational databases, covering both front-end interfaces and back-end functionality. Also equipped with a background in data analytics and machine learning, providing a strong foundation in analytical thinking and problem-solving. Interested in building practical, user-focused digital solutions while continuously expanding technical skills in web development.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap gap-2">
+              <span class="tag-pill">WEB DEVELOPMENT</span>
+              <span class="tag-pill">UI/UX</span>
+              <span class="tag-pill">DATA &amp; ML</span>
+              <span class="tag-pill">SYSTEM THINKING</span>
+            </div>
+            <button onclick="toggleCredentials()" id="cred-toggle-btn" class="text-xs font-semibold text-blue-600 hover:text-blue-700 inline-flex items-center gap-1 transition-colors">
+              <span>Experience &amp; Education</span>
+              <span id="cred-chevron">↓</span>
+            </button>
+          </div>
+
+          <div id="credentials-drawer" class="hidden mt-7 pt-7 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+            <div>
+              <p class="micro-label mb-3">EXPERIENCE</p>
+              <div class="space-y-4">
+                <div>
+                  <div class="font-bold text-slate-900">System Developer — Ministry of Cooperatives</div>
+                  <div class="text-slate-400 text-[11px] mb-1">Nov 2025 – Present · External Supervision Division</div>
+                  <p class="text-slate-600 leading-relaxed">Built full-stack cooperative risk mitigation dashboard, regulatory scoring engine, early warning indicators, and GIS spatial mapping.</p>
+                </div>
+                <div>
+                  <div class="font-bold text-slate-900">Algorithmic Trading Engineer &amp; Quant Analyst</div>
+                  <div class="text-slate-400 text-[11px] mb-1">Sep 2025 – Jan 2026 · Freelance</div>
+                  <p class="text-slate-600 leading-relaxed">Developed automated trading strategies, statistical backtesting models, and real-time API pipelines in Python &amp; Pine Script.</p>
+                </div>
+                <div>
+                  <div class="font-bold text-slate-900">Data Scientist Virtual Intern — ID/X Partners</div>
+                  <div class="text-slate-400 text-[11px] mb-1">Mar 2024 · Rakamin Academy</div>
+                  <p class="text-slate-600 leading-relaxed">Built predictive credit risk models, exploratory data analysis, and visual business reporting.</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p class="micro-label mb-3">EDUCATION &amp; PUBLICATIONS</p>
+              <div class="space-y-4">
+                <div>
+                  <div class="font-bold text-slate-900">Master of Computer Science — BINUS University</div>
+                  <div class="text-slate-400 text-[11px]">2023 – 2025 · GPA 3.73</div>
+                </div>
+                <div>
+                  <div class="font-bold text-slate-900">Bachelor of Computer Science — Perbanas Institute</div>
+                  <div class="text-slate-400 text-[11px]">2018 – 2022 · GPA 3.56</div>
+                </div>
+                <div class="pt-1">
+                  <div class="font-bold text-slate-900 mb-1">Selected Research Papers</div>
+                  <ul class="space-y-1.5 text-slate-600">
+                    <li>• Automatic Drowsiness Detection System to Reduce Road Accident Risks (BEEI, 2025)</li>
+                    <li>• Drowsiness Detection in Low-Light Conditions Using YOLO and CLAHE Augmentation (IEEE ISRITI, 2024)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selected Works Preview Section -->
+      <section class="max-w-4xl mx-auto px-5 sm:px-8 pb-24">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="micro-label mb-2">SELECTED PROJECTS</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+              A glimpse of my work.
+            </h2>
+          </div>
+          <button onclick="navigateTo('works')" class="text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors inline-flex items-center gap-1.5">
+            <span>View all Works</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <div id="home-featured-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </section>
+
+      <!-- Contact Card Section -->
+      <section id="contact-section" class="max-w-4xl mx-auto px-5 sm:px-8 pb-24">
+        <div class="bg-white border border-slate-200/80 rounded-[28px] p-7 sm:p-11 shadow-card">
+          <p class="micro-label mb-2">LET'S CONNECT</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">
+            Find me around the internet.
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 mb-8 max-w-lg">
+            For projects, opportunities, professional stuff, or just to see what I'm currently making.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+            <a id="link-github" href="https://github.com/Joann-code" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-slate-200/90 bg-slate-50/40 hover:bg-white p-5 transition-all hover:shadow-card hover:border-slate-300 flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                </div>
+                <span class="text-xs text-slate-400 group-hover:text-slate-800 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
+              </div>
+              <div>
+                <div class="text-sm font-bold text-slate-900 mb-1">GitHub</div>
+                <p class="text-xs text-slate-500 leading-relaxed">Code, repositories, development experiments and projects.</p>
+              </div>
+            </a>
+
+            <a id="link-linkedin" href="https://www.linkedin.com/in/sjoanita/" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-slate-200/90 bg-slate-50/40 hover:bg-white p-5 transition-all hover:shadow-card hover:border-slate-300 flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700 font-bold text-xs">
+                  in
+                </div>
+                <span class="text-xs text-slate-400 group-hover:text-slate-800 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
+              </div>
+              <div>
+                <div class="text-sm font-bold text-slate-900 mb-1">LinkedIn</div>
+                <p class="text-xs text-slate-500 leading-relaxed">Experience, education, professional profile and connections.</p>
+              </div>
+            </a>
+
+            <a id="link-canva" href="https://joanz.my.canva.site/" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-slate-200/90 bg-slate-50/40 hover:bg-white p-5 transition-all hover:shadow-card hover:border-slate-300 flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700 font-bold text-xs">
+                  M
+                </div>
+                <span class="text-xs text-slate-400 group-hover:text-slate-800 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
+              </div>
+              <div>
+                <div class="text-sm font-bold text-slate-900 mb-1">Visual Archive</div>
+                <p class="text-xs text-slate-500 leading-relaxed">Design showcases, visual case studies, and creative notes.</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200/90 bg-slate-50/60 px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+            <button onclick="copyEmail()" class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-700 hover:text-slate-950 transition-colors" title="Click to copy email">
+              <span id="email-text">sjoanitana@gmail.com</span>
+              <span id="copy-badge" class="hidden text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Copied</span>
+            </button>
+            <a href="mailto:sjoanitana@gmail.com" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 hover:text-blue-600 transition-colors">
+              <span>Send Email</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== VIEW 2: WORKS INDEX ==================== -->
+    <div id="view-works" class="view-section hidden">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8 pt-10 pb-24">
+        <button onclick="navigateTo('home')" class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-slate-900 mb-8 transition-colors">
+          <span>←</span>
+          <span>Back to Home</span>
+        </button>
+
+        <div class="mb-10">
+          <p class="micro-label mb-2">PORTFOLIO INDEX</p>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+            Selected Works &amp; Projects
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 max-w-xl leading-relaxed mb-6">
+            A collection of projects across full-stack web development and UI/UX case studies.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <a href="#section-dev" class="px-4 py-1.5 rounded-full bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-colors">
+              Development
+            </a>
+            <a href="#section-uiux" class="px-4 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600 text-xs font-semibold hover:border-slate-300 hover:text-slate-900 transition-colors">
+              UI/UX
+            </a>
+          </div>
+        </div>
+
+        <!-- 01 Development -->
+        <section id="section-dev" class="pt-4 pb-16 border-t border-slate-200/70">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
+            <div>
+              <p class="micro-label mb-1.5">01 · DEVELOPMENT</p>
+              <h2 class="text-2xl font-bold text-slate-900 tracking-tight mb-1">Development</h2>
+              <p class="text-xs text-slate-500">Web applications, dashboards, and interactive digital experiences.</p>
+            </div>
+            <button onclick="openCategory('development')" class="text-xs font-semibold text-slate-500 hover:text-slate-900 inline-flex items-center gap-1 transition-colors">
+              <span>See all projects</span>
+              <span>→</span>
+            </button>
+          </div>
+          <div id="works-dev-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </section>
+
+        <!-- 02 UI/UX -->
+        <section id="section-uiux" class="pt-8 pb-16 border-t border-slate-200/70">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
+            <div>
+              <p class="micro-label mb-1.5">02 · UI/UX</p>
+              <h2 class="text-2xl font-bold text-slate-900 tracking-tight mb-1">UI/UX</h2>
+              <p class="text-xs text-slate-500">User experience research, interface design, and Medium case studies.</p>
+            </div>
+            <button onclick="openCategory('uiux')" class="text-xs font-semibold text-slate-500 hover:text-slate-900 inline-flex items-center gap-1 transition-colors">
+              <span>See all projects</span>
+              <span>→</span>
+            </button>
+          </div>
+          <div id="works-uiux-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </section>
+
+        <div class="bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-8 shadow-card flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="micro-label mb-1">END OF INDEX</p>
+            <h3 class="text-lg font-bold text-slate-900">Thanks for exploring my work.</h3>
+          </div>
+          <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-colors">
+            <span>Back to Home</span>
+            <span>↑</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 3: CATEGORY DETAIL PAGE ==================== -->
+    <div id="view-category" class="view-section hidden">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8 pt-10 pb-24">
+        <div class="flex items-center justify-between gap-4 mb-8">
+          <button onclick="navigateTo('works')" class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-slate-900 transition-colors">
+            <span>←</span>
+            <span>Back to Works</span>
+          </button>
+          <span id="cat-top-badge" class="micro-label">FULLSTACK DEVELOPMENT</span>
+        </div>
+
+        <div class="mb-10">
+          <p id="cat-step-label" class="micro-label mb-2">01 · DEVELOPMENT</p>
+          <h1 id="cat-title" class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+            Development Projects
+          </h1>
+          <p id="cat-subtitle" class="text-xs sm:text-sm text-slate-500 max-w-xl leading-relaxed">
+            Web applications, dashboards, systems, and digital experiences where frontend, backend, data, and interaction come together.
+          </p>
+        </div>
+
+        <div id="category-projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-slate-200/70 py-6 text-center text-[11px] text-slate-400">
+    © 2026 Joan · Crafted with clarity &amp; system thinking.
+  </footer>
+
+  <!-- ==================== PROJECT CASE STUDY MODAL ==================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+    <div class="bg-white border border-slate-200 rounded-[26px] max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md px-6 sm:px-8 pt-6 pb-4 border-b border-slate-100 flex items-start justify-between gap-4">
+        <div>
+          <p id="modal-category-label" class="micro-label mb-1">PORTFOLIO · WEB DEVELOPMENT</p>
+          <h3 id="modal-project-title" class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            Project Title
+          </h3>
+        </div>
+        <button onclick="closeModal()" aria-label="Close modal" class="w-8 h-8 rounded-full border border-slate-200 text-slate-500 hover:text-slate-900 hover:bg-slate-50 flex items-center justify-center transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <div class="px-6 sm:px-8 pt-6">
+        <div class="relative rounded-2xl bg-slate-100/90 border border-slate-200/80 overflow-hidden">
+          <div id="modal-slide-canvas" class="w-full aspect-[16/9] flex items-center justify-center p-2.5 sm:p-4"></div>
+
+          <button id="slide-prev-btn" onclick="changeSlide(-1)" aria-label="Previous slide" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/95 border border-slate-200 shadow-md text-slate-700 hover:text-slate-950 hover:scale-105 transition-all flex items-center justify-center">
+            ←
+          </button>
+          <button id="slide-next-btn" onclick="changeSlide(1)" aria-label="Next slide" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/95 border border-slate-200 shadow-md text-slate-700 hover:text-slate-950 hover:scale-105 transition-all flex items-center justify-center">
+            →
+          </button>
+
+          <div id="modal-slide-dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-white/95 px-2.5 py-1 rounded-full border border-slate-200/80 shadow-xs">
+          </div>
+        </div>
+
+        <div class="mt-4 pb-6 border-b border-slate-100">
+          <h4 id="modal-slide-title" class="text-sm font-bold text-slate-900 mb-1">Slide Title</h4>
+          <p id="modal-slide-caption" class="text-xs text-slate-500 leading-relaxed">Slide caption details.</p>
+        </div>
+      </div>
+
+      <div class="px-6 sm:px-8 py-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="md:col-span-2">
+          <p class="micro-label mb-2">PROJECT OVERVIEW</p>
+          <p id="modal-overview" class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
+            Overview text.
+          </p>
+          <div id="modal-links" class="flex flex-wrap gap-2.5"></div>
+        </div>
+
+        <div class="space-y-4 border-t md:border-t-0 md:border-l border-slate-100 pt-4 md:pt-0 md:pl-6">
+          <div>
+            <p class="micro-label mb-1">ROLE</p>
+            <p id="modal-role" class="text-xs font-semibold text-slate-800">Developer</p>
+          </div>
+          <div>
+            <p class="micro-label mb-1">YEAR</p>
+            <p id="modal-year" class="text-xs font-semibold text-slate-800">2026</p>
+          </div>
+          <div>
+            <p class="micro-label mb-2">TOOLS</p>
+            <div id="modal-tools" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== PORTFOLIO DATA WITH REAL SCREENSHOTS & MEDIUM LINKS ====================
+    const PROJECTS = [
+      {
+        id: 'simkop-monitoring',
+        category: 'development',
+        featuredOnHome: true,
+        featuredInWorks: true,
+        metaLabel: 'WEB · 2026',
+        modalCategory: 'WEB · DATA VISUALIZATION',
+        title: 'Dashboard Monitoring Koperasi',
+        shortDesc: 'A web-based dashboard for monitoring, financial analysis, warning systems, and cooperative performance.',
+        overview: 'The project focuses on presenting complex cooperative data in a structured and accessible dashboard. It includes executive summaries, financial analysis, warning indicators, role-based access, automated regulatory risk scoring, GIS spatial mapping, and reporting features for the Ministry of Cooperatives.',
+        role: 'Fullstack Developer',
+        year: '2026',
+        tools: ['LARAVEL', 'PHP', 'MYSQL', 'JAVASCRIPT', 'LEAFLET GIS'],
+        primaryLink: { label: 'Live Site ↗', url: 'https://simkop.online/' },
+        links: [
+          { label: 'Visit Live Site ↗', url: 'https://simkop.online/' }
+        ],
+        coverImage: 'koperasi/dashboarddepan.png',
+        mockupType: 'dashboard-koperasi',
+        slides: [
+          {
+            title: 'Executive Dashboard',
+            caption: 'Overview of cooperative KPIs, financial indicators, risk monitoring, and executive information.',
+            image: 'koperasi/dashboarddepan.png',
+            visual: 'dashboard-koperasi'
+          },
+          {
+            title: 'Analysis & Early Warning System',
+            caption: 'Financial ratios, regulatory risk classification, and automated mitigation recommendations.',
+            image: 'koperasi/analisisdashboard.png',
+            visual: 'dashboard-analysis'
+          },
+          {
+            title: 'Role-Based Authentication Portal',
+            caption: 'Secure login portal for external supervisors and Ministry of Cooperatives auditors.',
+            image: 'koperasi/logindashboard.png',
+            visual: 'dashboard-koperasi'
+          }
+        ]
+      },
+      {
+        id: 'campaign-gamification',
+        category: 'uiux',
+        featuredOnHome: true,
+        featuredInWorks: true,
+        metaLabel: 'UI/UX CASE STUDY · MEDIUM ARTICLE',
+        modalCategory: 'DESIGN · UX CASE STUDY',
+        title: 'Campaign.com — Gamification',
+        shortDesc: 'A UX case study exploring gamification mechanics—streaks, badges, and rewards—to boost user engagement and daily challenge completion.',
+        overview: 'Designed during a UI/UX Designer internship at Skilvul, this case study introduces gamification mechanics—streaks, action badges, and milestone rewards—to motivate users to complete social campaign challenges consistently. Read the full UX research process, wireframes, and usability testing results on Medium.',
+        role: 'UI/UX Designer',
+        year: '2021',
+        tools: ['FIGMA', 'UX RESEARCH', 'PROTOTYPE', 'USABILITY TESTING'],
+        primaryLink: {
+          label: 'Read on Medium ↗',
+          url: 'https://medium.com/@sjoanitana/ux-case-study-campaign-com-gamification-db2bae5fa45f'
+        },
+        links: [
+          {
+            label: 'Read Full Article on Medium ↗',
+            url: 'https://medium.com/@sjoanitana/ux-case-study-campaign-com-gamification-db2bae5fa45f'
+          }
+        ],
+        coverImage: null,
+        mockupType: 'ux-campaign',
+        slides: [
+          {
+            title: 'Challenge Streak & Reward Flows',
+            caption: 'User-centered gamification flows designed to boost daily challenge completion and retention. Click the Medium link below to view the full case study visuals.',
+            image: null,
+            visual: 'ux-campaign'
+          }
+        ]
+      },
+      {
+        id: 'koperasi-performance',
+        category: 'development',
+        featuredOnHome: false,
+        featuredInWorks: true,
+        metaLabel: 'WEB · 2026',
+        modalCategory: 'WEB · FULLSTACK SYSTEM',
+        title: 'Koperasi Performance Dashboard',
+        shortDesc: 'A separate dashboard implementation with its own codebase and visual direction.',
+        overview: 'A separate cooperative dashboard project developed with a distinct codebase and clean visual architecture featuring Excel batch ingestion, province and sector filtering, risk status gauges, and spatial mapping across Indonesia.',
+        role: 'Fullstack Developer',
+        year: '2026',
+        tools: ['LARAVEL', 'PHP', 'BLADE', 'SHEETJS', 'LEAFLET'],
+        primaryLink: null,
+        links: [],
+        coverImage: 'dashboard2/halamandepan.png',
+        mockupType: 'koperasi-alt',
+        slides: [
+          {
+            title: 'Mitigasi Risiko Koperasi — Main Dashboard',
+            caption: 'Interactive KPI summary cards, risk status gauge, Excel upload pipeline, and spatial distribution map.',
+            image: 'dashboard2/halamandepan.png',
+            visual: 'koperasi-alt'
+          },
+          {
+            title: 'Landing & System Portal',
+            caption: 'Entry overview introducing the cooperative monitoring and risk evaluation workflow.',
+            image: 'dashboard2/halamanawal.jpg',
+            visual: 'koperasi-alt'
+          },
+          {
+            title: 'Admin & Auditor Login Interface',
+            caption: 'Clean authentication screen managing role-level dashboard permissions.',
+            image: 'dashboard2/login.png',
+            visual: 'koperasi-alt'
+          }
+        ]
+      },
+      {
+        id: 'joan-portfolio',
+        category: 'development',
+        featuredOnHome: false,
+        featuredInWorks: true,
+        metaLabel: 'WEB · 2026',
+        modalCategory: 'PORTFOLIO · WEB DEVELOPMENT',
+        title: 'Joan Portfolio Website',
+        shortDesc: 'An interactive personal portfolio built to showcase development and UI/UX projects through a clean and structured visual system.',
+        overview: 'This portfolio was designed and developed as a personal space to present projects across fullstack development and UI/UX design. It combines editorial layouts, interactive project navigation, subtle motion, project categorization, and gallery-based case studies while maintaining a clean and simple browsing experience.',
+        role: 'Designer & Developer',
+        year: '2026',
+        tools: ['LARAVEL', 'BLADE', 'TAILWIND', 'JAVASCRIPT'],
+        primaryLink: null,
+        links: [
+          { label: 'GitHub Profile ↗', url: 'https://github.com/Joann-code' }
+        ],
+        coverImage: 'portfolio/halamanawal.png',
+        mockupType: 'portfolio-home',
+        slides: [
+          {
+            title: 'Portfolio Homepage',
+            caption: 'Homepage featuring the introduction, brief profile, interactive works section, selected projects, and contact links.',
+            image: 'portfolio/halamanawal.png',
+            visual: 'portfolio-home'
+          },
+          {
+            title: 'Selected Works & Index View',
+            caption: 'Structured index categorizing projects across Development and UI/UX.',
+            image: 'portfolio/bagianworks.png',
+            visual: 'portfolio-works'
+          },
+          {
+            title: 'Fullstack Projects Gallery',
+            caption: 'Dedicated project category page presenting fullstack projects with interactive modal galleries.',
+            image: 'portfolio/halamanfullstack.png',
+            visual: 'portfolio-works'
+          }
+        ]
+      },
+      {
+        id: 'e2-movie-website',
+        category: 'development',
+        featuredOnHome: false,
+        featuredInWorks: true,
+        metaLabel: 'WEB · 2025',
+        modalCategory: 'FRONTEND · WEB DESIGN',
+        title: 'E2 Movie Website',
+        shortDesc: 'A collaborative frontend training project exploring a movie streaming-inspired website with movie browsing, search, and content presentation.',
+        overview: 'A collaborative frontend project exploring dark-mode streaming interfaces, featured hero banners, genre filtering, real-time movie search, and responsive detail views.',
+        role: 'Frontend Developer',
+        year: '2025',
+        tools: ['HTML', 'CSS', 'JAVASCRIPT', 'RESPONSIVE UI'],
+        primaryLink: null,
+        links: [],
+        coverImage: 'e2web/e2depan.png',
+        mockupType: 'movie-ui',
+        slides: [
+          {
+            title: 'Streaming Hero & Featured Banner',
+            caption: 'Cinematic landing hero banner with featured titles and quick navigation.',
+            image: 'e2web/e2depan.png',
+            visual: 'movie-ui'
+          },
+          {
+            title: 'Movie Catalog & Browsing Grid',
+            caption: 'Interactive catalog layout presenting movie posters, ratings, and search filtering.',
+            image: 'e2web/e2depan2.png',
+            visual: 'movie-ui'
+          }
+        ]
+      },
+      {
+        id: 'dstylist-web',
+        category: 'development',
+        featuredOnHome: false,
+        featuredInWorks: true,
+        metaLabel: 'WEB · UI DESIGN',
+        modalCategory: 'FRONTEND · LIFESTYLE WEB',
+        title: "D'Stylist — Hair & Grooming Web",
+        shortDesc: 'A clean lifestyle and hair-styling showcase website featuring service categories for women and men along with curated hair care tips.',
+        overview: "Designed and built a clean, modern lifestyle web interface for D'Stylist featuring a bold hero showcase, interactive service category cards for hair styling and haircuts, and hair care tips.",
+        role: 'Frontend & UI Designer',
+        year: '2024',
+        tools: ['HTML', 'CSS', 'JAVASCRIPT', 'UI DESIGN'],
+        primaryLink: null,
+        links: [],
+        coverImage: 'stylist/stylistweb1.png',
+        mockupType: 'portfolio-home',
+        slides: [
+          {
+            title: "D'Stylist Hero Showcase",
+            caption: 'Vibrant full-width hero header introducing the brand aesthetic and call-to-action.',
+            image: 'stylist/stylistweb1.png',
+            visual: 'portfolio-home'
+          },
+          {
+            title: 'Service Categories & Hair Care Tips',
+            caption: 'Minimalist service grid highlighting styling options for women, men, and hair care guides.',
+            image: 'stylist/stylistweb2.png',
+            visual: 'portfolio-works'
+          }
+        ]
+      },
+      {
+        id: 'mx100-api',
+        category: 'development',
+        featuredOnHome: false,
+        featuredInWorks: false,
+        metaLabel: 'REST API · 2026',
+        modalCategory: 'BACKEND · API ARCHITECTURE',
+        title: 'MX100 — Job Portal REST API',
+        shortDesc: 'A RESTful backend API for a job portal connecting employers and freelancers, featuring RBAC and token authentication.',
+        overview: 'Built a secure RESTful backend API for a job portal connecting employers and freelancers using Laravel Sanctum, Role-Based Access Control (RBAC), structured job posting workflows, and validated resume upload endpoints.',
+        role: 'Backend Developer',
+        year: '2026',
+        tools: ['LARAVEL', 'PHP', 'MYSQL', 'REST API', 'SANCTUM'],
+        primaryLink: { label: 'GitHub Repo ↗', url: 'https://github.com/Joann-code/Mx100_API' },
+        links: [
+          { label: 'View GitHub Repo ↗', url: 'https://github.com/Joann-code/Mx100_API' }
+        ],
+        coverImage: null,
+        mockupType: 'api-docs',
+        slides: [
+          {
+            title: 'RBAC & Sanctum Endpoint Architecture',
+            caption: 'Structured authentication, employer job postings, and candidate application workflow endpoints.',
+            image: null,
+            visual: 'api-docs'
+          }
+        ]
+      },
+      {
+        id: 'morestudy-ux',
+        category: 'uiux',
+        featuredOnHome: false,
+        featuredInWorks: true,
+        metaLabel: 'UX CASE STUDY · MEDIUM ARTICLE',
+        modalCategory: 'DESIGN · UX CASE STUDY',
+        title: 'MoreStudy — UX Case Study',
+        shortDesc: 'A design-thinking project exploring an online learning experience through user research, wireframing, and interactive prototyping.',
+        overview: 'End-to-end UX case study applying the Design Thinking framework—empathize, define, ideate, prototype, and test—to streamline online course discovery, study scheduling, and mentor consultations. Read the full case study article and prototype walkthrough on Medium.',
+        role: 'UI/UX Designer',
+        year: '2021',
+        tools: ['FIGMA', 'DESIGN THINKING', 'PROTOTYPE'],
+        primaryLink: {
+          label: 'Read on Medium ↗',
+          url: 'https://medium.com/@sjoanitana/ux-ux-case-study-morestudy-design-thinking-9a857044ef7'
+        },
+        links: [
+          {
+            label: 'Read Full Article on Medium ↗',
+            url: 'https://medium.com/@sjoanitana/ux-ux-case-study-morestudy-design-thinking-9a857044ef7'
+          }
+        ],
+        coverImage: null,
+        mockupType: 'ux-morestudy',
+        slides: [
+          {
+            title: 'Interactive Learning Flow & Wireframes',
+            caption: 'Structured course navigation and personalized study progress prototypes tested with learners. Click the Medium link below to view the complete case study.',
+            image: null,
+            visual: 'ux-morestudy'
+          }
+        ]
+      }
+    ];
+
+    const CATEGORY_META = {
+      development: {
+        topBadge: 'FULLSTACK DEVELOPMENT',
+        stepLabel: '01 · DEVELOPMENT',
+        title: 'Development Projects',
+        subtitle: 'Web applications, dashboards, systems, and digital experiences where frontend, backend, data, and interaction come together.'
+      },
+      uiux: {
+        topBadge: 'INTERFACE & UX DESIGN',
+        stepLabel: '02 · UI/UX',
+        title: 'UI/UX Case Studies',
+        subtitle: 'User experience research, interface design systems, and interactive prototypes published on Medium.'
+      }
+    };
+
+    // ==================== FALLBACK SVG MOCKUPS ====================
+    function renderVisualPreview(type) {
+      switch (type) {
+        case 'dashboard-koperasi':
+          return `
+            <div class="w-full h-full bg-white rounded-xl border border-slate-200/90 shadow-sm p-3.5 flex flex-col justify-between text-left overflow-hidden select-none">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+                  <span class="text-[9px] font-bold text-slate-800">Sistem Dashboard Mitigasi Risiko</span>
+                </div>
+                <span class="text-[8px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold">EWS Active</span>
+              </div>
+              <div class="grid grid-cols-4 gap-2 my-2">
+                <div class="p-2 rounded-lg bg-slate-50 border border-slate-100">
+                  <div class="text-[7px] text-slate-400">TOTAL UNIT</div>
+                  <div class="text-xs font-extrabold text-slate-800">1,284</div>
+                </div>
+                <div class="p-2 rounded-lg bg-slate-50 border border-slate-100">
+                  <div class="text-[7px] text-slate-400">SEHAT</div>
+                  <div class="text-xs font-extrabold text-emerald-600">74.2%</div>
+                </div>
+                <div class="p-2 rounded-lg bg-slate-50 border border-slate-100">
+                  <div class="text-[7px] text-slate-400">PENGAWASAN</div>
+                  <div class="text-xs font-extrabold text-amber-600">18.5%</div>
+                </div>
+                <div class="p-2 rounded-lg bg-slate-50 border border-slate-100">
+                  <div class="text-[7px] text-slate-400">RISIKO TINGGI</div>
+                  <div class="text-xs font-extrabold text-rose-600">7.3%</div>
+                </div>
+              </div>
+              <svg viewBox="0 0 260 65" class="w-full h-16 overflow-visible">
+                <path d="M0,52 Q40,22 80,35 T160,18 T260,28" fill="none" stroke="#2563EB" stroke-width="2"/>
+                <path d="M0,58 Q50,48 100,50 T190,42 T260,46" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3 3"/>
+              </svg>
+            </div>
+          `;
+        case 'api-docs':
+          return `
+            <div class="w-full h-full bg-slate-900 text-slate-100 rounded-xl border border-slate-800 shadow-sm p-4 flex flex-col justify-between text-left font-mono select-none">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                <span class="text-[9px] font-bold text-emerald-400">MX100 REST API v1</span>
+                <span class="text-[8px] text-slate-400">Laravel Sanctum</span>
+              </div>
+              <div class="space-y-1.5 text-[8px] my-auto">
+                <div class="p-1.5 rounded bg-slate-800/80 flex items-center gap-2">
+                  <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">POST</span>
+                  <span>/api/v1/auth/login</span>
+                </div>
+                <div class="p-1.5 rounded bg-slate-800/80 flex items-center gap-2">
+                  <span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold">GET</span>
+                  <span>/api/v1/jobs?role=developer</span>
+                </div>
+                <div class="p-1.5 rounded bg-slate-800/80 flex items-center gap-2">
+                  <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">POST</span>
+                  <span>/api/v1/applications/apply</span>
+                </div>
+              </div>
+            </div>
+          `;
+        case 'ux-campaign':
+          return `
+            <div class="w-full h-full bg-gradient-to-br from-blue-50 via-white to-indigo-50 rounded-xl border border-slate-200/90 p-4 flex flex-col items-center justify-center text-center select-none">
+              <span class="micro-label text-blue-600 mb-1.5">UI/UX CASE STUDY · MEDIUM</span>
+              <div class="text-sm sm:text-base font-extrabold text-slate-900 mb-1">Campaign.com — Gamification</div>
+              <p class="text-[9px] text-slate-500 max-w-[220px] mb-3">Action streaks, community badges &amp; social challenge progress flows.</p>
+              <div class="flex gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-[8px] font-semibold text-slate-700">Figma</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-[8px] font-semibold">Medium Case Study ↗</span>
+              </div>
+            </div>
+          `;
+        case 'ux-morestudy':
+          return `
+            <div class="w-full h-full bg-gradient-to-br from-slate-50 via-white to-sky-50 rounded-xl border border-slate-200/90 p-4 flex flex-col items-center justify-center text-center select-none">
+              <span class="micro-label text-blue-600 mb-1.5">UX CASE STUDY · MEDIUM</span>
+              <div class="text-sm sm:text-base font-extrabold text-slate-900 mb-1">MoreStudy — UX Case Study</div>
+              <p class="text-[9px] text-slate-500 max-w-[220px] mb-3">Structured course discovery &amp; interactive mentor consultation experience.</p>
+              <div class="flex gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-[8px] font-semibold text-slate-700">Design Thinking</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-[8px] font-semibold">Medium Case Study ↗</span>
+              </div>
+            </div>
+          `;
+        default:
+          return `<div class="w-full h-full bg-slate-100 rounded-xl flex items-center justify-center text-xs text-slate-400">Preview</div>`;
+      }
+    }
+
+    // Smart path resolver: tries subfolder path, then same-folder flat filename, then fotofoto/ subfolder
+    function handleImgFallback(imgEl, originalPath, fallbackType) {
+      const attempt = parseInt(imgEl.dataset.attempt || '0', 10);
+      const flatName = originalPath.split('/').pop();
+
+      if (attempt === 0) {
+        imgEl.dataset.attempt = '1';
+        imgEl.src = flatName;
+      } else if (attempt === 1) {
+        imgEl.dataset.attempt = '2';
+        imgEl.src = 'fotofoto/' + originalPath;
+      } else {
+        const parent = imgEl.parentElement;
+        if (parent) {
+          parent.innerHTML = renderVisualPreview(fallbackType);
+        }
+      }
+    }
+
+    // ==================== RENDER PROJECT CARDS ====================
+    function createProjectCardHTML(project) {
+      const tagsHTML = project.tools.slice(0, 3).map(t => `<span class="tag-pill">${t}</span>`).join('');
+      const previewMedia = project.coverImage
+        ? `<div class="w-full h-full rounded-xl overflow-hidden border border-slate-200/80 bg-white shadow-xs">
+             <img src="${project.coverImage}" alt="${project.title}" loading="lazy" onerror="handleImgFallback(this, '${project.coverImage}', '${project.mockupType}')" class="w-full h-full object-cover object-top" />
+           </div>`
+        : renderVisualPreview(project.mockupType);
+
+      const directLinkButton = project.primaryLink
+        ? `<a href="${project.primaryLink.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-200/80 text-[11px] font-semibold transition-colors">
+             <span>${project.primaryLink.label}</span>
+           </a>`
+        : '';
+
+      return `
+        <article onclick="openProjectModal('${project.id}')" class="project-card cursor-pointer overflow-hidden flex flex-col justify-between group">
+          <div>
+            <div class="bg-slate-50/90 border-b border-slate-100 p-4 sm:p-5 h-52 flex items-center justify-center overflow-hidden">
+              <div class="w-full h-full transform group-hover:scale-[1.02] transition-transform duration-300">
+                ${previewMedia}
+              </div>
+            </div>
+
+            <div class="p-6 pb-4">
+              <p class="micro-label mb-1.5">${project.metaLabel}</p>
+              <h3 class="text-lg font-bold text-slate-900 tracking-tight mb-2 group-hover:text-blue-600 transition-colors">
+                ${project.title}
+              </h3>
+              <p class="text-xs text-slate-500 leading-relaxed line-clamp-3">
+                ${project.shortDesc}
+              </p>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-2 flex flex-col gap-3">
+            <div class="flex flex-wrap gap-1.5">
+              ${tagsHTML}
+            </div>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+              ${directLinkButton}
+              <span class="text-xs font-semibold text-slate-700 group-hover:text-blue-600 inline-flex items-center gap-1 transition-colors ml-auto">
+                <span>View details</span>
+                <span class="group-hover:translate-x-0.5 transition-transform">→</span>
+              </span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderAllGrids() {
+      document.getElementById('home-featured-grid').innerHTML = PROJECTS.filter(p => p.featuredOnHome).map(createProjectCardHTML).join('');
+      document.getElementById('works-dev-grid').innerHTML = PROJECTS.filter(p => p.category === 'development' && p.featuredInWorks).map(createProjectCardHTML).join('');
+      document.getElementById('works-uiux-grid').innerHTML = PROJECTS.filter(p => p.category === 'uiux').map(createProjectCardHTML).join('');
+    }
+
+    // ==================== NAVIGATION & VIEW SWITCHING ====================
+    function setActiveNav(tab) {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-blue-100/80', 'text-blue-700', 'font-semibold');
+        btn.classList.add('text-slate-600', 'font-medium');
+      });
+      const activeBtn = document.getElementById(`nav-${tab}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-slate-600', 'font-medium');
+        activeBtn.classList.add('bg-blue-100/80', 'text-blue-700', 'font-semibold');
+      }
+    }
+
+    function navigateTo(viewName) {
+      document.getElementById('view-home').classList.add('hidden');
+      document.getElementById('view-works').classList.add('hidden');
+      document.getElementById('view-category').classList.add('hidden');
+
+      if (viewName === 'home') {
+        document.getElementById('view-home').classList.remove('hidden');
+        setActiveNav('home');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (viewName === 'works') {
+        document.getElementById('view-works').classList.remove('hidden');
+        setActiveNav('works');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function goToContact() {
+      navigateTo('home');
+      setActiveNav('contact');
+      setTimeout(() => {
+        const contactEl = document.getElementById('contact-section');
+        if (contactEl) contactEl.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    }
+
+    function openCategory(catKey) {
+      const meta = CATEGORY_META[catKey];
+      if (!meta) return;
+
+      document.getElementById('cat-top-badge').textContent = meta.topBadge;
+      document.getElementById('cat-step-label').textContent = meta.stepLabel;
+      document.getElementById('cat-title').textContent = meta.title;
+      document.getElementById('cat-subtitle').textContent = meta.subtitle;
+
+      const filtered = PROJECTS.filter(p => p.category === catKey);
+      document.getElementById('category-projects-grid').innerHTML = filtered.map(createProjectCardHTML).join('');
+
+      document.getElementById('view-home').classList.add('hidden');
+      document.getElementById('view-works').classList.add('hidden');
+      document.getElementById('view-category').classList.remove('hidden');
+      setActiveNav('works');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== INTERACTIVE MODAL CAROUSEL ====================
+    let activeProject = null;
+    let activeSlideIdx = 0;
+
+    function openProjectModal(projectId) {
+      const project = PROJECTS.find(p => p.id === projectId);
+      if (!project) return;
+
+      activeProject = project;
+      activeSlideIdx = 0;
+
+      document.getElementById('modal-category-label').textContent = project.modalCategory;
+      document.getElementById('modal-project-title').textContent = project.title;
+      document.getElementById('modal-overview').textContent = project.overview;
+      document.getElementById('modal-role').textContent = project.role;
+      document.getElementById('modal-year').textContent = project.year;
+
+      document.getElementById('modal-tools').innerHTML = project.tools
+        .map(tool => `<span class="tag-pill">${tool}</span>`)
+        .join('');
+
+      document.getElementById('modal-links').innerHTML = (project.links || [])
+        .map(link => `<a href="${link.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-colors">${link.label}</a>`)
+        .join('');
+
+      renderModalSlide();
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function renderModalSlide() {
+      if (!activeProject) return;
+      const slides = activeProject.slides;
+      const current = slides[activeSlideIdx];
+
+      const slideContent = current.image
+        ? `<div class="w-full h-full flex items-center justify-center rounded-xl overflow-hidden bg-white border border-slate-200/80 shadow-sm">
+             <img src="${current.image}" alt="${current.title}" onerror="handleImgFallback(this, '${current.image}', '${current.visual}')" class="w-full h-full object-contain" />
+           </div>`
+        : `<div class="w-full h-full max-w-xl mx-auto">${renderVisualPreview(current.visual)}</div>`;
+
+      document.getElementById('modal-slide-canvas').innerHTML = slideContent;
+      document.getElementById('modal-slide-title').textContent = current.title;
+      document.getElementById('modal-slide-caption').textContent = current.caption;
+
+      const showArrows = slides.length > 1;
+      document.getElementById('slide-prev-btn').style.display = showArrows ? 'flex' : 'none';
+      document.getElementById('slide-next-btn').style.display = showArrows ? 'flex' : 'none';
+
+      const dotsContainer = document.getElementById('modal-slide-dots');
+      if (showArrows) {
+        dotsContainer.style.display = 'flex';
+        dotsContainer.innerHTML = slides.map((_, idx) => `
+          <button onclick="goToSlide(${idx})" aria-label="Slide ${idx + 1}" class="w-1.5 h-1.5 rounded-full transition-all ${idx === activeSlideIdx ? 'bg-slate-900 w-3.5' : 'bg-slate-300'}"></button>
+        `).join('');
+      } else {
+        dotsContainer.style.display = 'none';
+      }
+    }
+
+    function changeSlide(delta) {
+      if (!activeProject) return;
+      const total = activeProject.slides.length;
+      activeSlideIdx = (activeSlideIdx + delta + total) % total;
+      renderModalSlide();
+    }
+
+    function goToSlide(idx) {
+      activeSlideIdx = idx;
+      renderModalSlide();
+    }
+
+    function closeModal() {
+      document.getElementById('project-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+      activeProject = null;
+    }
+
+    document.getElementById('project-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'project-modal') closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+      if (activeProject && e.key === 'ArrowRight') changeSlide(1);
+      if (activeProject && e.key === 'ArrowLeft') changeSlide(-1);
+    });
+
+    function toggleCredentials() {
+      const drawer = document.getElementById('credentials-drawer');
+      const chevron = document.getElementById('cred-chevron');
+      const isHidden = drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden');
+      chevron.textContent = isHidden ? '↑' : '↓';
+    }
+
+    function copyEmail() {
+      const email = document.getElementById('email-text').textContent.trim();
+      navigator.clipboard.writeText(email).then(() => {
+        const badge = document.getElementById('copy-badge');
+        badge.classList.remove('hidden');
+        setTimeout(() => badge.classList.add('hidden'), 2000);
+      });
+    }
+
+    renderAllGrids();
+  </script>
+</body>
+</html>
